@@ -9,7 +9,6 @@ in pkgs.mkShell {
     # rather than uv)
     (pkgs.python3.withPackages (pp: with pp; [
       # Firmware build
-      adafruit-nrfutil
       cbor
       click
       cryptography
@@ -29,6 +28,7 @@ in pkgs.mkShell {
       # PYTHONPATH=tools/wasptool/src
       bleak
     ]))
+    pkgs.adafruit-nrfutil
     # The toolchain the firmware is tested with (Debian ships 14.2 too);
     # on a nixpkgs without it, whatever version nixpkgs has
     (pkgs.gcc-arm-embedded-14 or pkgs.gcc-arm-embedded)
