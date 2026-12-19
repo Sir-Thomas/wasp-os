@@ -12,9 +12,19 @@
         "aarch64-darwin"
       ];
       forAllSupportedSystems = nixpkgs.lib.genAttrs supportedSystems;
-    in {
+      pkgsFor =
+        system:
+        import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+          config.permittedInsecurePackages = [
+            "python3.14-ecdsa-0.19.2"
+          ];
+        };
+    in
+    {
       devShells = forAllSupportedSystems (system: {
-        default = import ./shell.nix { pkgs = nixpkgs.legacyPackages."${system}"; };
+        default = import ./shell.nix { pkgs = pkgsFor system; };
       });
     };
 }
